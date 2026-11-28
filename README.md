@@ -85,13 +85,5 @@ The detailed project report is available here:
 
 [`25EC01049 VAIBHAV KATTA KICAD REPORT.docx`](./25EC01049%20VAIBHAV%20KATTA%20KICAD%20REPORT.docx)
 
-## Author
 
-**Vaibhav Katta**  
-Roll No.: **25EC01049**  
-Electronics and Communication Engineering  
-Indian Institute of Technology Bhubaneswar
 
----
-
-*This repository is maintained for academic and learning purposes.*
