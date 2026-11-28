@@ -1,89 +1,52 @@
-# KiCad-Based Inverter Design
+# KiCad Inverter - 25EC01049
 
-This repository contains the design files, simulation data, plots, and documentation for an inverter project developed using **KiCad** and **LTspice**.
+Vaibhav Katta, 25EC01049
 
-The project brings together circuit design, PCB layout, simulation, and fabrication-output generation in one workflow.
+This repository has my inverter project. This project was done by drawing the schematic and making the PCB layout in KiCad, generating the Gerber files, and simulating the same circuit in LTspice. The Python scripts are for plotting the simulation data, and the last plot compares the KiCad and LTspice results.
 
-## Project Overview
+The full report for this project is in `25EC01049 VAIBHAV KATTA KICAD REPORT.docx`.
 
-The main hardware design is an inverter circuit. The repository includes its KiCad schematic and PCB layout, along with Gerber manufacturing files. Supporting LTspice files and Python scripts are included for circuit simulation and analysis.
+## Files
 
-## Repository Contents
+# KiCad
+- `25EC01049_INV.kicad_pro` - project file, open this one first
+- `25EC01049_INV.kicad_sch` - schematic
+- `25EC01049_INV.kicad_pcb` - PCB layout
+- `gerbers/` and `25EC01049_INV_gerbers.zip` - Gerber files for fabrication
+- `25EC01049_INV.zip` - zipped copy of the KiCad project
+- `25EC01049_INV.csv` - component data
 
-| File / Folder | Description |
-|---|---|
-| `25EC01049_INV.kicad_sch` | KiCad circuit schematic |
-| `25EC01049_INV.kicad_pcb` | PCB layout |
-| `25EC01049_INV.kicad_pro` | KiCad project configuration |
-| `gerbers/` | Gerber fabrication outputs |
-| `25EC01049_INV_gerbers.zip` | Compressed Gerber files |
-| `25EC01049_INV.zip` | Packaged KiCad project files |
-| `25EC01049_INV.csv` | Supporting component / project data |
-| `Draft4.asc` | LTspice schematic |
-| `Draft4.log` | LTspice simulation log |
-| `Draft4.plt` | LTspice plot settings |
-| `L2_5V.txt`, `L2_9V.txt` | Simulation data for the corresponding input conditions |
-| `L2_5V_model.txt`, `L2_9V_model.txt` | Model-related simulation data |
-| `L3_trans.txt` | Transient simulation data |
-| `L2_plots.py` | Python script for plotting simulation results |
-| `L2_VOUT_VIN.png` | Output-versus-input voltage plot |
-| `L4_VTC.png` | Voltage-transfer characteristic plot |
-| `L5.py` | Python script for plotting / comparing VTC results |
-| `L5_VTC_KiCAD_vs_LTspice.png` | KiCad and LTspice VTC comparison |
-| `2N7000.asy`, `2N7000.onsemi.lib` | 2N7000 device symbol and model library |
-| `BS250.asy`, `BS250.philips.lib` | BS250 device symbol and model library |
-| `S7.txt`, `S7_1.txt` | Additional simulation data |
-| `25EC01049 VAIBHAV KATTA KICAD REPORT.docx` | Project report |
+# LTspice
+- `Draft4.asc` - the schematic I simulated
+- `Draft4.log`, `Draft4.plt` - log and plot settings
+- `2N7000.asy`, `2N7000.onsemi.lib` and `BS250.asy`, `BS250.philips.lib` - symbols and models for the two transistors
 
-## Tools Used
+# Simulation data
+- `L2_5V.txt`, `L2_9V.txt` and `L2_5V_model.txt`, `L2_9V_model.txt` - the 5V and 9V runs
+- `L3_trans.txt` - transient run
+- `S7.txt`, `S7_1.txt` - data from ltspice exercise for comparison
 
-- **KiCad** – schematic capture and PCB layout.
-- **LTspice** – circuit simulation and waveform analysis.
-- **Python** – processing and plotting simulation data.
-- **Git and GitHub** – version control and project documentation.
+# Plots and scripts
+- `L2_plots.py` makes `L2_VOUT_VIN.png` (Vout vs Vin)
+- `L4_VTC.png` - voltage transfer characteristic
+- `L5.py` makes `L5_VTC_KiCAD_vs_LTspice.png` (KiCad vs LTspice VTC)
 
-## Getting Started
+## How to use it
 
-### 1. Open the KiCad design
+To look at the board, clone the repo and open `25EC01049_INV.kicad_pro` in KiCad. From there you can open the schematic and the PCB. KiCad's Gerber viewer works for checking the fabrication layers.
 
-1. Clone or download this repository.
-2. Open `25EC01049_INV.kicad_pro` in KiCad.
-3. Open the schematic (`25EC01049_INV.kicad_sch`) to inspect the circuit.
-4. Open the PCB layout (`25EC01049_INV.kicad_pcb`) to view the board.
+To look at the simulation, open `Draft4.asc` in LTspice. The `.asy` and `.lib` files need to stay in the same folder so the transistor models load.
 
-### 2. View the fabrication files
+To redo the plots you need Python 3 with a few packages:
 
-The `gerbers/` folder contains the PCB fabrication outputs. The compressed archive `25EC01049_INV_gerbers.zip` is also provided.
+    pip install numpy pandas matplotlib
 
-Use a Gerber viewer, such as the one available in KiCad, to inspect the fabrication layers.
+Then run the script from the repo folder:
 
-### 3. View the simulation results
+    python L2_plots.py
 
-Open `Draft4.asc` in LTspice to inspect the simulation schematic. The `.txt`, `.log`, and `.plt` files contain supporting simulation data and plot settings.
+`L5.py` works the same way. The scripts read the data files by name, so keep the `.txt` files where they are.
 
-### 4. Generate plots
+## Tools
 
-The Python scripts can be used to process and plot the supplied simulation data.
-
-Install the required Python packages (if not already installed):
-
-```bash
-pip install numpy pandas matplotlib
-```
-
-Run a plotting script from the repository directory:
-
-```bash
-python L2_plots.py
-```
-
-Run `L5.py` similarly when you want to generate the corresponding VTC plot. Check the script for its expected input filenames and working-directory assumptions before running it.
-
-## Project Report
-
-The detailed project report is available here:
-
-[`25EC01049 VAIBHAV KATTA KICAD REPORT.docx`](./25EC01049%20VAIBHAV%20KATTA%20KICAD%20REPORT.docx)
-
-
-
+KiCad, LTspice, Python (numpy, pandas, matplotlib), and Git/GitHub.
